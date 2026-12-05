@@ -15,6 +15,7 @@ def png_chunk(kind, data):
 def make_icon(path, accent):
     w = h = 64
     rows = []
+    name = path.stem
     for y in range(h):
         row = bytearray([0])
         for x in range(w):
@@ -22,15 +23,6 @@ def make_icon(path, accent):
             r, g, b, a = (30, 39, 55, 255) if inside else (20, 25, 36, 255)
             if inside and (x in (4, 59) or y in (4, 59)):
                 r, g, b = accent
-            # Device screen
-            if (12 <= x <= 51 and y in (12, 13, 39, 40)) or (x in (12, 13, 50, 51) and 12 <= y <= 40):
-                r, g, b = (225, 238, 255)
-            if 30 <= x <= 33 and 40 <= y <= 48:
-                r, g, b = (225, 238, 255)
-            if 23 <= x <= 40 and 48 <= y <= 50:
-                r, g, b = (225, 238, 255)
-            # Distinct simple silhouettes for handhelds and peripherals
-            name = path.stem
             if name in ("phone", "tablet"):
                 if 20 <= x <= 43 and 9 <= y <= 54:
                     r, g, b = accent
@@ -50,17 +42,21 @@ def make_icon(path, accent):
                     r, g, b = accent
                 if 30 <= x <= 33 and 13 <= y <= 25:
                     r, g, b = (235, 240, 255)
-            elif name == "computer":
-                if 10 <= x <= 53 and 10 <= y <= 43:
-                    r, g, b = accent
-                if 14 <= x <= 49 and 14 <= y <= 38:
-                    r, g, b = (22, 30, 45)
-                if 25 <= x <= 38 and 45 <= y <= 53:
+            else:
+                if (12 <= x <= 51 and y in (12, 13, 39, 40)) or (x in (12, 13, 50, 51) and 12 <= y <= 40):
                     r, g, b = (225, 238, 255)
+                if 30 <= x <= 33 and 40 <= y <= 48:
+                    r, g, b = (225, 238, 255)
+                if 23 <= x <= 40 and 48 <= y <= 50:
+                    r, g, b = (225, 238, 255)
+                if name == "computer" and 10 <= x <= 53 and 10 <= y <= 43:
+                    r, g, b = accent
+                    if 14 <= x <= 49 and 14 <= y <= 38:
+                        r, g, b = (22, 30, 45)
             row.extend((r, g, b, a))
         rows.append(bytes(row))
     raw = b"".join(rows)
-    data = b"\\x89PNG\\r\\n\\x1a\\n"
+    data = b"\x89PNG\r\n\x1a\n"
     data += png_chunk(b"IHDR", struct.pack(">2I5B", w, h, 8, 6, 0, 0, 0))
     data += png_chunk(b"IDAT", zlib.compress(raw, 9))
     data += png_chunk(b"IEND", b"")
@@ -73,6 +69,8 @@ icons = {
     "virtualmaster_link": (100, 220, 180),
     "computer": (90, 170, 255),
     "monitor": (120, 190, 255),
+    "monitor_wide": (100, 205, 255),
+    "monitor_retro": (180, 160, 255),
     "tablet": (180, 145, 255),
     "phone": (90, 220, 190),
     "keyboard": (255, 190, 90),
@@ -86,7 +84,7 @@ make_icon(rp / "pack_icon.png", (120, 190, 255))
     "resource_pack_name": "VirtualMaster Link Resources",
     "texture_name": "atlas.items",
     "texture_data": {name: {"textures": f"textures/items/{name}"} for name in icons}
-}, indent=2) + "\\n", encoding="utf-8")
+}, indent=2) + "\n", encoding="utf-8")
 
 out = DIST / "VirtualMaster-Link-Prototype.mcaddon"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
