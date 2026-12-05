@@ -4,6 +4,24 @@
   "texture_data": {
     "virtualmaster_link": {
       "textures": "textures/items/virtualmaster_link"
+    },
+    "computer": {
+      "textures": "textures/items/computer"
+    },
+    "monitor": {
+      "textures": "textures/items/monitor"
+    },
+    "tablet": {
+      "textures": "textures/items/tablet"
+    },
+    "phone": {
+      "textures": "textures/items/phone"
+    },
+    "keyboard": {
+      "textures": "textures/items/keyboard"
+    },
+    "mouse": {
+      "textures": "textures/items/mouse"
     }
   }
 }
