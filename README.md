@@ -1,44 +1,41 @@
 # VirtualMaster Link for MCPE
 
-An experimental companion project exploring a safe, user-approved connection between Minecraft Bedrock (MCPE) and Virtual Master on Android.
+An experimental Android companion project for using Virtual Master alongside Minecraft Bedrock.
 
-## Important status
+## Current prototype: 0.1.0
 
-**Prototype scaffold — not yet connected to Virtual Master.**
+The repository now includes an Android companion app in android-companion/.
 
-The Virtual Master Android package ID, supported integration/API, and any supported way to exchange data with its virtual Android environment have not yet been verified. This project does not claim that an MCPE add-on can inspect or control another Android app by itself.
+The companion:
+- Detects whether Virtual Master is installed using its verified package ID: com.clone.android.dual.space.
+- Opens Virtual Master when the user taps the visible launch button.
+- Provides simple instructions for returning to Minecraft.
 
-## Planned components
+## Important limitation
 
-- `mcpe-addon/` — a minimal Bedrock behavior-pack scaffold.
-- `android-companion/` — planned Android companion app.
-- `docs/INTEGRATION.md` — integration requirements and known limitations.
+This is not automatic Minecraft-to-Android launching. Minecraft Bedrock behavior packs cannot launch Android applications or invoke Android intents. Android also restricts apps from opening other apps silently in the background. Therefore, the prototype requires the user to open the companion and tap Open Virtual Master.
 
-## Planned behavior
+Virtual Master's Google Play listing describes background operation for apps running inside its virtual system. This does not guarantee that Android will keep the VM alive under every memory or battery condition.
 
-1. The companion app checks whether the required Virtual Master app is installed, after its exact Android package ID is verified.
-2. The user explicitly opens Virtual Master and approves any supported connection.
-3. The companion exposes only data that Virtual Master officially makes available.
-4. Minecraft displays the received status through a supported, documented bridge.
+No public Virtual Master control API has been established. The companion does not control VM internals or access private VM data.
 
-## Requirements
+## Project components
 
-- Minecraft Bedrock / MCPE with behavior-pack support.
-- Virtual Master installed on the same Android phone.
-- A compatible companion app (not implemented yet).
+- mcpe-addon/ — starter Bedrock behavior-pack manifest.
+- android-companion/ — Android app that checks for and opens Virtual Master.
+- docs/INTEGRATION.md — integration notes and limitations.
 
-## Build status
+## Versions supplied for testing
 
-| Component | Status |
-| --- | --- |
-| Repository scaffold | In progress |
-| MCPE behavior pack | Starter manifest |
-| Android companion | Planned |
-| Virtual Master detection | Blocked until package ID is verified |
-| Virtual environment data bridge | Blocked until a supported API is identified |
+- Minecraft Bedrock: 26.62
+- Virtual Master: 3.2.91
 
-## Safety and privacy
+## Build the companion
 
-No root access, hidden-app inspection, or bypass of Android isolation is intended. The companion must not read private data from Virtual Master. Any connection must use a documented interface and explicit user consent.
+Open android-companion/ in Android Studio, sync Gradle, then build the app debug APK. Requirements: Android Studio, Android SDK 35, JDK 17.
 
-See [docs/INTEGRATION.md](docs/INTEGRATION.md) before attempting implementation.
+This repository contains source code, not a prebuilt or tested APK. The app still needs to be built and tested on the target phone.
+
+## Privacy and safety
+
+No root access, hidden-app inspection, or bypass of Android isolation is used. The user explicitly starts Virtual Master. Any future integration must use a documented interface and explicit consent.
