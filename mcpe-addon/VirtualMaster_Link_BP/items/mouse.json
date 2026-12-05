@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Mouse"
       },
-      "minecraft:icon": {
-        "texture": "mouse"
-      },
+      "minecraft:icon": "vmlink:mouse",
       "minecraft:max_stack_size": 1
     }
   }
