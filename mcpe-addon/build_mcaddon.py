@@ -95,7 +95,7 @@ write_png(rp / "textures" / "blocks" / "device_material.png", 64, 64, device_pix
     "texture_data": {
         "vmlink:device_material": {"textures": "textures/blocks/device_material"}
     }
-}, indent=2) + "\\n", encoding="utf-8")
+}, indent=2) + "\n", encoding="utf-8")
 
 # 3D geometry is built from separate cuboids. Coordinates are within the Bedrock
 # custom-block bounds; models are deliberately low-poly and readable in-world.
@@ -170,7 +170,7 @@ def make_geometry(name, cubes):
 geometry_dir = rp / "models" / "blocks"
 for name, cubes in models.items():
     (geometry_dir / f"{name}.geo.json").write_text(
-        json.dumps(make_geometry(name, cubes), indent=2) + "\\n", encoding="utf-8"
+        json.dumps(make_geometry(name, cubes), indent=2) + "\n", encoding="utf-8"
     )
 
 # Replace the old hand-only items with placeable custom blocks using the same IDs.
@@ -212,14 +212,14 @@ for name in icons:
             }
         }
     }
-    (blocks_dir / f"{name}.json").write_text(json.dumps(block, indent=2) + "\\n", encoding="utf-8")
+    (blocks_dir / f"{name}.json").write_text(json.dumps(block, indent=2) + "\n", encoding="utf-8")
 
 # Keep the item atlas for pack compatibility and existing hotbar icon references.
 (rp / "textures" / "item_texture.json").write_text(json.dumps({
     "resource_pack_name": "VirtualMaster Link Resources",
     "texture_name": "atlas.items",
     "texture_data": {f"vmlink:{name}": {"textures": f"textures/items/{name}"} for name in icons}
-}, indent=2) + "\\n", encoding="utf-8")
+}, indent=2) + "\n", encoding="utf-8")
 
 out = DIST / "VirtualMaster-Link-Prototype.mcaddon"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
