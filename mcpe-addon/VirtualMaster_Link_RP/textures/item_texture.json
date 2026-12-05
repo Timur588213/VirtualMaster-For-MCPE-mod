@@ -2,14 +2,32 @@
   "resource_pack_name": "VirtualMaster Link Resources",
   "texture_name": "atlas.items",
   "texture_data": {
-    "virtualmaster_link": { "textures": ["textures/items/virtualmaster_link"] },
-    "computer": { "textures": ["textures/items/computer"] },
-    "monitor": { "textures": ["textures/items/monitor"] },
-    "tablet": { "textures": ["textures/items/tablet"] },
-    "phone": { "textures": ["textures/items/phone"] },
-    "keyboard": { "textures": ["textures/items/keyboard"] },
-    "mouse": { "textures": ["textures/items/mouse"] },
-    "monitor_wide": { "textures": ["textures/items/monitor_wide"] },
-    "monitor_retro": { "textures": ["textures/items/monitor_retro"] }
+    "vmlink:computer": {
+      "textures": "textures/items/computer"
+    },
+    "vmlink:monitor": {
+      "textures": "textures/items/monitor"
+    },
+    "vmlink:tablet": {
+      "textures": "textures/items/tablet"
+    },
+    "vmlink:phone": {
+      "textures": "textures/items/phone"
+    },
+    "vmlink:keyboard": {
+      "textures": "textures/items/keyboard"
+    },
+    "vmlink:mouse": {
+      "textures": "textures/items/mouse"
+    },
+    "vmlink:monitor_wide": {
+      "textures": "textures/items/monitor_wide"
+    },
+    "vmlink:monitor_retro": {
+      "textures": "textures/items/monitor_retro"
+    },
+    "vmlink:virtualmaster_link": {
+      "textures": "textures/items/virtualmaster_link"
+    }
   }
 }
