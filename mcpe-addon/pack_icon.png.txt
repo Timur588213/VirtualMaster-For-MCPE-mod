@@ -1,0 +1,1 @@
+Placeholder: add a  pack_icon.png image in a later commit. This text file is not the pack icon.
