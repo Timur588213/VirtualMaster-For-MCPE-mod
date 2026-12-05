@@ -5,6 +5,8 @@ const ITEM = {
   link: "vmlink:virtualmaster_link",
   computer: "vmlink:computer",
   monitor: "vmlink:monitor",
+  monitorWide: "vmlink:monitor_wide",
+  monitorRetro: "vmlink:monitor_retro",
   tablet: "vmlink:tablet",
   phone: "vmlink:phone",
   keyboard: "vmlink:keyboard",
@@ -16,10 +18,9 @@ function getSystem(player) {
 }
 
 function showComputer(player) {
-  const current = getSystem(player);
   new ActionFormData()
     .title("VirtualMaster PC")
-    .body("Игровой компьютер\\nСистема: " + current + "\\n\\nВыбери действие:")
+    .body("Игровой компьютер\nСистема: " + getSystem(player) + "\n\nВыбери действие:")
     .button("Включить компьютер")
     .button("Выбрать операционную систему")
     .button("Создать свою систему")
@@ -39,7 +40,7 @@ function showDesktop(player) {
   const os = getSystem(player);
   new ActionFormData()
     .title("Рабочий стол — " + os)
-    .body("Добро пожаловать в игровой компьютер!\\nЭто внутриигровая симуляция, а не настоящая установка ОС.")
+    .body("Добро пожаловать в игровой компьютер!\nЭто внутриигровая симуляция, а не настоящая установка ОС.")
     .button("Файлы")
     .button("Настройки")
     .button("Выключить")
@@ -47,9 +48,9 @@ function showDesktop(player) {
     .then((r) => {
       if (r.canceled) return;
       if (r.selection === 0) {
-        new ActionFormData().title("Файлы").body("Папки\\n• Документы\\n• Изображения\\n• Загрузки").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
+        new ActionFormData().title("Файлы").body("Папки\n• Документы\n• Изображения\n• Загрузки").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
       } else if (r.selection === 1) {
-        new ActionFormData().title("Настройки").body("Система: " + os + "\\nУстройство: VirtualMaster PC\\nСостояние: работает").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
+        new ActionFormData().title("Настройки").body("Система: " + os + "\nУстройство: VirtualMaster PC\nСостояние: работает").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
       } else {
         player.sendMessage("§7Компьютер выключен.");
       }
@@ -102,7 +103,7 @@ function createSystem(player) {
 function showDevices(player) {
   new ActionFormData()
     .title("Устройства VirtualMaster")
-    .body("В наборе есть компьютер, мониторы, планшет, телефон, клавиатура и мышь.")
+    .body("Компьютер, три вида мониторов, планшет, телефон, клавиатура и мышь.")
     .button("Назад")
     .show(player)
     .then(() => showComputer(player))
@@ -112,7 +113,9 @@ function showDevices(player) {
 function useDevice(player, typeId) {
   if (typeId === ITEM.link || typeId === ITEM.computer) return showComputer(player);
   const names = {
-    [ITEM.monitor]: "Монитор включён. Подключи его к игровому компьютеру.",
+    [ITEM.monitor]: "Обычный монитор включён.",
+    [ITEM.monitorWide]: "Широкоформатный монитор включён.",
+    [ITEM.monitorRetro]: "Ретро-монитор включён.",
     [ITEM.tablet]: "Планшет VirtualMaster открыт.",
     [ITEM.phone]: "Телефон VirtualMaster открыт.",
     [ITEM.keyboard]: "Клавиатура подключена к игровому компьютеру.",
