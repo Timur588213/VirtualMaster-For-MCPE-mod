@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Computer"
       },
-      "minecraft:icon": {
-        "texture": "computer"
-      },
+      "minecraft:icon": "vmlink:computer",
       "minecraft:max_stack_size": 1
     }
   }
