@@ -125,6 +125,33 @@ function interactWithDevice(player, block) {
   }
 }
 
+
+function interactWithHeldItem(player, itemStack) {
+  if (!player || !itemStack) return;
+  const id = itemStack.typeId;
+  if (!Object.values(DEVICE).includes(id)) return;
+  if (id === DEVICE.computer || id === DEVICE.link) {
+    showComputer(player);
+    return;
+  }
+  if (id === DEVICE.monitor || id === DEVICE.monitorWide || id === DEVICE.monitorRetro ||
+      id === DEVICE.tablet || id === DEVICE.phone) {
+    showAndroidDesktop(player);
+    return;
+  }
+  if (id === DEVICE.keyboard) {
+    player.sendMessage("§bКлавиатура отмечена как подключённая.");
+    return;
+  }
+  if (id === DEVICE.mouse) {
+    player.sendMessage("§bМышь отмечена как подключённая.");
+  }
+}
+
+world.afterEvents.itemUse.subscribe((event) => {
+  interactWithHeldItem(event.source, event.itemStack);
+});
+
 world.afterEvents.playerInteractWithBlock.subscribe((event) => {
   const player = event.player;
   const block = event.block;
