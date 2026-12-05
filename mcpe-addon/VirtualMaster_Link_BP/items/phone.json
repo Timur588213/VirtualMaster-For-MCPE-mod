@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Phone"
       },
-      "minecraft:icon": {
-        "texture": "phone"
-      },
+      "minecraft:icon": "vmlink:phone",
       "minecraft:max_stack_size": 1
     }
   }
