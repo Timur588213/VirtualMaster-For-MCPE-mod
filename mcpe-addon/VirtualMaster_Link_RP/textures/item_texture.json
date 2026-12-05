@@ -22,6 +22,12 @@
     },
     "mouse": {
       "textures": "textures/items/mouse"
+    },
+    "monitor_wide": {
+      "textures": "textures/items/monitor_wide"
+    },
+    "monitor_retro": {
+      "textures": "textures/items/monitor_retro"
     }
   }
 }
