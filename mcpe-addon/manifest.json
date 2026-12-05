@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "VirtualMaster Link - Prototype",
+    "description": "Starter behavior pack for the VirtualMaster Link companion project.",
+    "uuid": "f1b1a3e8-0e91-4a9e-8d42-4a4b83a6d101",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 20, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0a1e2d3c-4b5f-4678-9abc-def012345678",
+      "version": [0, 1, 0]
+    }
+  ]
+}
