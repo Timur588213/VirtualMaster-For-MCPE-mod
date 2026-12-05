@@ -83,7 +83,7 @@ make_icon(rp / "pack_icon.png", (120, 190, 255))
 (rp / "textures" / "item_texture.json").write_text(json.dumps({
     "resource_pack_name": "VirtualMaster Link Resources",
     "texture_name": "atlas.items",
-    "texture_data": {name: {"textures": [f"textures/items/{name}"]} for name in icons}
+    "texture_data": {f"vmlink:{name}": {"textures": f"textures/items/{name}"} for name in icons}
 }, indent=2) + "\n", encoding="utf-8")
 
 out = DIST / "VirtualMaster-Link-Prototype.mcaddon"
