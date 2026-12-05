@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Link"
       },
-      "minecraft:icon": {
-        "texture": "virtualmaster_link"
-      },
+      "minecraft:icon": "vmlink:virtualmaster_link",
       "minecraft:max_stack_size": 1
     }
   }
