@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "vmlink:virtualmaster_link",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "VirtualMaster Link"
+      },
+      "minecraft:icon": {
+        "texture": "virtualmaster_link"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
