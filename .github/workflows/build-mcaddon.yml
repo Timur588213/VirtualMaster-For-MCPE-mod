@@ -1,0 +1,22 @@
+name: Build MCAddon
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mcpe-addon/**'
+      - '.github/workflows/build-mcaddon.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build .mcaddon
+        run: python3 mcpe-addon/build_mcaddon.py
+      - name: Upload addon
+        uses: actions/upload-artifact@v4
+        with:
+          name: VirtualMaster-Link-MCPE
+          path: dist/VirtualMaster-Link-Prototype.mcaddon
+          if-no-files-found: error
+          retention-days: 30
