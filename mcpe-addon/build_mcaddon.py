@@ -168,6 +168,7 @@ def make_geometry(name, cubes):
     }
 
 geometry_dir = rp / "models" / "blocks"
+geometry_dir.mkdir(parents=True, exist_ok=True)
 for name, cubes in models.items():
     (geometry_dir / f"{name}.geo.json").write_text(
         json.dumps(make_geometry(name, cubes), indent=2) + "\n", encoding="utf-8"
