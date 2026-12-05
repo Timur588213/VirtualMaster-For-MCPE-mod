@@ -20,7 +20,7 @@ def write_png(path, w, h, pixel_fn):
             row.extend(pixel_fn(x, y))
         rows.append(bytes(row))
     raw = b"".join(rows)
-    data = b"\\x89PNG\\r\\n\\x1a\\n"
+    data = b"\x89PNG\r\n\x1a\n"
     data += png_chunk(b"IHDR", struct.pack(">2I5B", w, h, 8, 6, 0, 0, 0))
     data += png_chunk(b"IDAT", zlib.compress(raw, 9))
     data += png_chunk(b"IEND", b"")
