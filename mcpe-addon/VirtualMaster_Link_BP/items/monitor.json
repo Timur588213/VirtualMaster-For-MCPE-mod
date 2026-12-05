@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Monitor"
       },
-      "minecraft:icon": {
-        "texture": "monitor"
-      },
+      "minecraft:icon": "vmlink:monitor",
       "minecraft:max_stack_size": 1
     }
   }
