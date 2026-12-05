@@ -11,9 +11,7 @@
       "minecraft:display_name": {
         "value": "VirtualMaster Keyboard"
       },
-      "minecraft:icon": {
-        "texture": "keyboard"
-      },
+      "minecraft:icon": "vmlink:keyboard",
       "minecraft:max_stack_size": 1
     }
   }
