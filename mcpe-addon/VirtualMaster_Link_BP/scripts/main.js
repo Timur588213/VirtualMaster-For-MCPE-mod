@@ -1,5 +1,5 @@
-import { world } from "@minecraft/server";
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { world, system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
 const ITEM = {
   link: "vmlink:virtualmaster_link",
@@ -13,89 +13,107 @@ const ITEM = {
   mouse: "vmlink:mouse"
 };
 
-function getSystem(player) {
-  return player.getDynamicProperty("vmlink:system") || "Не выбрана";
+const lastMonitorTap = new Map();
+const DOUBLE_TAP_TICKS = 9;
+
+function showAndroidDesktop(player) {
+  player.setDynamicProperty("vmlink:screen_open", true);
+  new ActionFormData()
+    .title("VirtualMaster • Android")
+    .body("Виртуальный Android — игровой интерфейс Minecraft. Это пока не настоящая Android VM и не запускает APK.")
+    .button("Приложения")
+    .button("Файлы")
+    .button("Настройки")
+    .button("Импорт приложения")
+    .button("Свернуть экран")
+    .show(player)
+    .then((r) => {
+      if (r.canceled) {
+        player.setDynamicProperty("vmlink:screen_open", false);
+        return;
+      }
+      if (r.selection === 0) showApps(player);
+      if (r.selection === 1) showFiles(player);
+      if (r.selection === 2) showSettings(player);
+      if (r.selection === 3) showImportInfo(player);
+      if (r.selection === 4) {
+        player.setDynamicProperty("vmlink:screen_open", false);
+        player.sendMessage("§7Экран Android свёрнут.");
+      }
+    })
+    .catch(() => player.setDynamicProperty("vmlink:screen_open", false));
+}
+
+function showApps(player) {
+  new ActionFormData()
+    .title("Приложения Android")
+    .body("Демонстрационные приложения интерфейса:")
+    .button("Браузер")
+    .button("Галерея")
+    .button("Калькулятор")
+    .button("Настройки")
+    .button("Назад")
+    .show(player)
+    .then((r) => {
+      if (r.canceled || r.selection === 4) return showAndroidDesktop(player);
+      const apps = ["Браузер", "Галерея", "Калькулятор", "Настройки"];
+      new ActionFormData()
+        .title(apps[r.selection])
+        .body("Это демонстрация приложения внутри Minecraft. Настоящее Android-приложение откроется только после отдельной интеграции с Virtual Master.")
+        .button("На рабочий стол")
+        .show(player)
+        .then(() => showAndroidDesktop(player))
+        .catch(() => {});
+    })
+    .catch(() => {});
+}
+
+function showFiles(player) {
+  new ActionFormData()
+    .title("Файлы")
+    .body("Внутреннее хранилище демонстрации\n• Документы\n• Изображения\n• Загрузки\n\nЭто не файловая система Virtual Master.")
+    .button("Назад")
+    .show(player)
+    .then(() => showAndroidDesktop(player))
+    .catch(() => {});
+}
+
+function showSettings(player) {
+  new ActionFormData()
+    .title("Настройки Android")
+    .body("Устройство: VirtualMaster Monitor\nСистема: Android (демо)\nСостояние экрана: включён")
+    .button("Назад")
+    .show(player)
+    .then(() => showAndroidDesktop(player))
+    .catch(() => {});
+}
+
+function showImportInfo(player) {
+  new ActionFormData()
+    .title("Импорт приложений")
+    .body("Minecraft-аддон пока не может передать APK в Virtual Master. Для настоящего импорта APK нужно использовать встроенную функцию импорта самого Virtual Master. Прямое управление появится только при наличии поддерживаемого API или отдельного Android-компаньона.")
+    .button("Понятно")
+    .show(player)
+    .then(() => showAndroidDesktop(player))
+    .catch(() => {});
 }
 
 function showComputer(player) {
   new ActionFormData()
     .title("VirtualMaster PC")
-    .body("Игровой компьютер\nСистема: " + getSystem(player) + "\n\nВыбери действие:")
-    .button("Включить компьютер")
-    .button("Выбрать операционную систему")
-    .button("Создать свою систему")
+    .body("Компьютер с виртуальным Android.\nВыбери действие:")
+    .button("Включить Android")
     .button("Информация об устройствах")
-    .show(player)
-    .then((r) => {
-      if (r.canceled) return;
-      if (r.selection === 0) showDesktop(player);
-      if (r.selection === 1) showOSMenu(player);
-      if (r.selection === 2) createSystem(player);
-      if (r.selection === 3) showDevices(player);
-    })
-    .catch(() => {});
-}
-
-function showDesktop(player) {
-  const os = getSystem(player);
-  new ActionFormData()
-    .title("Рабочий стол — " + os)
-    .body("Добро пожаловать в игровой компьютер!\nЭто внутриигровая симуляция, а не настоящая установка ОС.")
-    .button("Файлы")
-    .button("Настройки")
     .button("Выключить")
     .show(player)
     .then((r) => {
       if (r.canceled) return;
-      if (r.selection === 0) {
-        new ActionFormData().title("Файлы").body("Папки\n• Документы\n• Изображения\n• Загрузки").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
-      } else if (r.selection === 1) {
-        new ActionFormData().title("Настройки").body("Система: " + os + "\nУстройство: VirtualMaster PC\nСостояние: работает").button("Назад").show(player).then(() => showComputer(player)).catch(() => {});
-      } else {
+      if (r.selection === 0) showAndroidDesktop(player);
+      if (r.selection === 1) showDevices(player);
+      if (r.selection === 2) {
+        player.setDynamicProperty("vmlink:screen_open", false);
         player.sendMessage("§7Компьютер выключен.");
       }
-    })
-    .catch(() => {});
-}
-
-function showOSMenu(player) {
-  new ActionFormData()
-    .title("Выбор системы")
-    .body("Выбери систему для игрового компьютера:")
-    .button("Windows 7")
-    .button("Windows 10")
-    .button("Linux")
-    .button("Android")
-    .button("ChromeOS")
-    .show(player)
-    .then((r) => {
-      if (r.canceled) return;
-      const systems = ["Windows 7", "Windows 10", "Linux", "Android", "ChromeOS"];
-      player.setDynamicProperty("vmlink:system", systems[r.selection]);
-      player.sendMessage("§aВыбрана система: " + systems[r.selection]);
-      showComputer(player);
-    })
-    .catch(() => {});
-}
-
-function createSystem(player) {
-  new ModalFormData()
-    .title("Создать свою систему")
-    .textField("Название системы", "Например, PUSH OS")
-    .dropdown("Тип основы", ["Windows-подобная", "Linux-подобная", "Android-подобная", "Своя концепция"], 0)
-    .show(player)
-    .then((r) => {
-      if (r.canceled) return;
-      const name = String(r.formValues?.[0] || "").trim();
-      const bases = ["Windows-подобная", "Linux-подобная", "Android-подобная", "Своя концепция"];
-      if (!name) {
-        player.sendMessage("§cВведи название системы.");
-        return;
-      }
-      const fullName = name + " (" + bases[Number(r.formValues?.[1]) || 0] + ")";
-      player.setDynamicProperty("vmlink:system", fullName);
-      player.sendMessage("§aСоздана игровая система: " + fullName);
-      showComputer(player);
     })
     .catch(() => {});
 }
@@ -103,25 +121,39 @@ function createSystem(player) {
 function showDevices(player) {
   new ActionFormData()
     .title("Устройства VirtualMaster")
-    .body("Компьютер, три вида мониторов, планшет, телефон, клавиатура и мышь.")
+    .body("Компьютер, мониторы, планшет, телефон, клавиатура и мышь. В этой версии они пока работают как игровые предметы.")
     .button("Назад")
     .show(player)
     .then(() => showComputer(player))
     .catch(() => {});
 }
 
+function useMonitor(player) {
+  const id = player.id;
+  const tick = system.currentTick;
+  const previous = lastMonitorTap.get(id);
+
+  if (previous !== undefined && tick - previous <= DOUBLE_TAP_TICKS) {
+    lastMonitorTap.delete(id);
+    player.setDynamicProperty("vmlink:screen_open", false);
+    player.sendMessage("§7Экран монитора свёрнут.");
+    return;
+  }
+
+  lastMonitorTap.set(id, tick);
+  system.runTimeout(() => {
+    if (lastMonitorTap.get(id) !== tick) return;
+    lastMonitorTap.delete(id);
+    showAndroidDesktop(player);
+  }, DOUBLE_TAP_TICKS);
+}
+
 function useDevice(player, typeId) {
   if (typeId === ITEM.link || typeId === ITEM.computer) return showComputer(player);
-  const names = {
-    [ITEM.monitor]: "Обычный монитор включён.",
-    [ITEM.monitorWide]: "Широкоформатный монитор включён.",
-    [ITEM.monitorRetro]: "Ретро-монитор включён.",
-    [ITEM.tablet]: "Планшет VirtualMaster открыт.",
-    [ITEM.phone]: "Телефон VirtualMaster открыт.",
-    [ITEM.keyboard]: "Клавиатура подключена к игровому компьютеру.",
-    [ITEM.mouse]: "Мышь подключена к игровому компьютеру."
-  };
-  player.sendMessage("§b" + (names[typeId] || "Устройство VirtualMaster."));
+  if (typeId === ITEM.monitor || typeId === ITEM.monitorWide || typeId === ITEM.monitorRetro) return useMonitor(player);
+  if (typeId === ITEM.tablet || typeId === ITEM.phone) return showAndroidDesktop(player);
+  if (typeId === ITEM.keyboard) return player.sendMessage("§bКлавиатура подключена к игровому интерфейсу.");
+  if (typeId === ITEM.mouse) return player.sendMessage("§bМышь подключена к игровому интерфейсу.");
 }
 
 world.afterEvents.itemUse.subscribe((event) => {
