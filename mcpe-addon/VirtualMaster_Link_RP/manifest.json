@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "VirtualMaster Link - Resources",
+    "description": "Icon resources for VirtualMaster Link prototype.",
+    "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c03",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c04",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
