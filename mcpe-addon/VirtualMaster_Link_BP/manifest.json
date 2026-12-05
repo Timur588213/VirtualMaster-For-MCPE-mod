@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "VirtualMaster Link - Behavior",
-    "description": "Prototype item for VirtualMaster Link. Does not launch Android apps.",
+    "description": "Virtual computer simulator for Minecraft Bedrock. It does not launch Android apps.",
     "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c01",
     "version": [
       0,
-      1,
+      2,
       0
     ],
     "min_engine_version": [
@@ -21,9 +21,20 @@
       "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c02",
       "version": [
         0,
-        1,
+        2,
         0
       ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c05",
+      "version": [
+        0,
+        2,
+        0
+      ],
+      "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
@@ -31,9 +42,17 @@
       "uuid": "5c1a8c9e-53a4-4e16-a4b4-9f4f3b2a1c03",
       "version": [
         0,
-        1,
+        2,
         0
       ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
     }
   ]
 }
