@@ -261,6 +261,14 @@ for name in icons:
     "texture_data": {f"vmlink:{name}": {"textures": f"textures/items/{name}"} for name in icons}
 }, indent=2) + "\n", encoding="utf-8")
 
+# Bump pack versions on every release so Minecraft recognises updates.
+for manifest_path in (bp / "manifest.json", rp / "manifest.json"):
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["header"]["version"] = [0, 3, 0]
+    for module in manifest.get("modules", []):
+        module["version"] = [0, 3, 0]
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+
 out = DIST / "VirtualMaster-Link-Prototype.mcaddon"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for folder in (bp, rp):
