@@ -7,6 +7,10 @@ const DEVICE = {
   monitor: "vmlink:monitor",
   monitorWide: "vmlink:monitor_wide",
   monitorRetro: "vmlink:monitor_retro",
+  smartTv: "vmlink:smart_tv",
+  projector: "vmlink:projector",
+  projectorBeam: "vmlink:projector_beam",
+  wallScreen: "vmlink:wall_screen",
   tablet: "vmlink:tablet",
   phone: "vmlink:phone",
   keyboard: "vmlink:keyboard",
@@ -94,7 +98,7 @@ function interactWithDevice(player, block) {
     showComputer(player);
     return;
   }
-  if (id === DEVICE.monitor || id === DEVICE.monitorWide || id === DEVICE.monitorRetro) {
+  if (id === DEVICE.monitor || id === DEVICE.monitorWide || id === DEVICE.monitorRetro || id === DEVICE.smartTv || id === DEVICE.wallScreen) {
     const key = keyFor(player, block);
     const previous = pendingTaps.get(key);
     const now = system.currentTick;
@@ -112,7 +116,7 @@ function interactWithDevice(player, block) {
     }, DOUBLE_TAP_TICKS);
     return;
   }
-  if (id === DEVICE.tablet || id === DEVICE.phone) {
+  if (id === DEVICE.tablet || id === DEVICE.phone || id === DEVICE.projector || id === DEVICE.projectorBeam) {
     showAndroidDesktop(player);
     return;
   }
@@ -135,7 +139,8 @@ function interactWithHeldItem(player, itemStack) {
     return;
   }
   if (id === DEVICE.monitor || id === DEVICE.monitorWide || id === DEVICE.monitorRetro ||
-      id === DEVICE.tablet || id === DEVICE.phone) {
+      id === DEVICE.smartTv || id === DEVICE.wallScreen || id === DEVICE.tablet ||
+      id === DEVICE.phone || id === DEVICE.projector || id === DEVICE.projectorBeam) {
     showAndroidDesktop(player);
     return;
   }
