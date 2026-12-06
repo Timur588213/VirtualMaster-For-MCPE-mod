@@ -91,13 +91,23 @@ def device_pixel(x, y):
     return (14, 22, 34, 255)
 
 write_png(rp / "textures" / "blocks" / "device_material.png", 64, 64, device_pixel)
+
+# Soft translucent blue texture used by the projector light cone.
+def beam_pixel(x, y):
+    dx = abs(x - 31.5) / 31.5
+    dy = abs(y - 31.5) / 31.5
+    alpha = max(0, int(105 * (1 - max(dx, dy)) ** 1.5))
+    return (135, 205, 255, alpha)
+
+write_png(rp / "textures" / "blocks" / "projector_beam.png", 64, 64, beam_pixel)
 (rp / "textures" / "terrain_texture.json").write_text(json.dumps({
     "resource_pack_name": "VirtualMaster Link Resources",
     "texture_name": "atlas.terrain",
     "padding": 8,
     "num_mip_levels": 4,
     "texture_data": {
-        "vmlink:device_material": {"textures": "textures/blocks/device_material"}
+        "vmlink:device_material": {"textures": "textures/blocks/device_material"},
+    "vmlink:projector_beam": {"textures": "textures/blocks/projector_beam"}
     }
 }, indent=2) + "\n", encoding="utf-8")
 
@@ -133,7 +143,9 @@ models = {
         ([-2, 6, -2], [4, 1, 4], [32, 16]),
     ],
     "projector_beam": [
-        ([-7, 0, -8], [14, 12, 16], [0, 0]),
+        ([-6, 3, -8], [12, 6, 4], [0, 0]),
+        ([-4, 4, -4], [8, 4, 4], [0, 0]),
+        ([-2, 5, 0], [4, 2, 4], [0, 0]),
     ],
     "wall_screen": [
         ([-8, 1, -1], [16, 14, 1], [48, 0]),
@@ -206,6 +218,8 @@ blocks_dir = bp / "blocks"
 blocks_dir.mkdir(parents=True, exist_ok=True)
 
 for name in icons:
+    block_texture = "vmlink:projector_beam" if name == "projector_beam" else "vmlink:device_material"
+    block_render = "blend" if name == "projector_beam" else "opaque"
     block = {
         "format_version": "1.21.80",
         "minecraft:block": {
@@ -216,7 +230,7 @@ for name in icons:
             "components": {
                 "minecraft:geometry": f"geometry.vmlink.{name if name in models else 'computer'}",
                 "minecraft:material_instances": {
-                    "*": {"texture": "vmlink:device_material", "render_method": "opaque"}
+                    "*": {"texture": block_texture, "render_method": block_render}
                 },
                 "minecraft:item_visual": {
                     "geometry": f"geometry.vmlink.{name if name in models else 'computer'}",
